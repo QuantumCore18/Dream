@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+                align-items: stretch;
+            }
+
+            .container {
+                border-radius: 0;
+                padding: 24px;
+                min-height: 100vh;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            textarea {
+                min-height: 100px;
+            }
+        }
+
+        h1 {
+            color: #1f1f1f;
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .input-container {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 16px;
+            border: 2px solid #e8eaed;
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.2s ease;
+            background: #f8f9fa;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #ffffff;
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 80px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-label {
+            color: #5f6368;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .result-text {
+            color: #1f1f1f;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .result-text.empty {
+            color: #9aa0a6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌙 Dream Predictor</h1>
+        <p class="subtitle">Enter your dream and discover its meaning</p>
+        
+        <div class="input-container">
+            <textarea id="dreamInput" placeholder="Type your dream here..."></textarea>
+        </div>
+        
+        <div class="result-container">
+            <div class="result-label">Interpretation</div>
+            <div id="result" class="result-text empty">Start typing to see interpretations...</div>
+        </div>
+    </div>
+
+    <script>
+        const dreamDict = {
+            'water': 'Water symbolizes emotions and the unconscious mind',
+            'flying': 'Flying represents freedom and breaking limitations',
+            'falling': 'Falling indicates loss of control or anxiety',
+            'death': 'Death symbolizes transformation and new beginnings',
+            'chase': 'Being chased represents avoidance of a problem',
+            'snake': 'Snake represents wisdom, healing, or hidden fears',
+            'fire': 'Fire symbolizes passion, destruction, or transformation',
+            'house': 'House represents the self and different aspects of personality',
+            'animal': 'Animals represent instincts and wild nature',
+            'monster': 'Monster symbolizes repressed fears or negative aspects',
+            'lost': 'Being lost indicates confusion or lack of direction',
+            'dark': 'Darkness represents the unknown or fear',
+            'light': 'Light symbolizes hope, clarity, and guidance',
+            'climb': 'Climbing represents working towards goals or self-improvement',
+            'swim': 'Swimming symbolizes navigating through emotions',
+            'run': 'Running represents escape or pursuit of goals',
+            'cry': 'Crying indicates emotional release or sadness',
+            'laugh': 'Laughing represents joy and lightness',
+            'door': 'Door symbolizes opportunities and new beginnings',
+            'bridge': 'Bridge represents transition and connection'
+        };
+
+        const dreamInput = document.getElementById('dreamInput');
+        const result = document.getElementById('result');
+
+        dreamInput.addEventListener('input', () => {
+            const text = dreamInput.value.toLowerCase();
+            const meanings = [];
+
+            for (const [key, meaning] of Object.entries(dreamDict)) {
+                if (text.includes(key)) {
+                    meanings.push(meaning);
+                }
+            }
+
+            if (meanings.length > 0) {
+                result.textContent = meanings.join('\n\n');
+                result.classList.remove('empty');
+            } else if (text.trim()) {
+                result.textContent = 'No interpretations found yet...';
+                result.classList.add('empty');
+            } else {
+                result.textContent = 'Start typing to see interpretations...';
+                result.classList.add('empty');
+            }
+        });
+    </script>
+</body>
+</html>
